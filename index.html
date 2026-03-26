@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>My Website Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section {
+      padding: 60px 0;
+      position: relative;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+    }
+
+    .navbar a {
+      color: #ffffff !important;
+      transition: 0.3s;
+    }
+
+  
+    /* FOOTER */
+    footer {
+      height: 56px;
+      background: linear-gradient(135deg, #444444, #000000, #444444);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255,255,255,0.1); 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+  
+    footer p {
+      color: #ffffff;
+      margin: 0;
+    }
+
+      #home {
+      background: none; /* remove background-color */
+      min-height: 100vh; /* full screen */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #fff;
+      text-align: center;
+    }
+
+    #home::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5); /* overlay for readability */
+      z-index: 0;
+    }
+
+    #home .hero-content {
+      position: relative;
+      z-index: 1; /* above overlay */
+    }
+        
+        
+    /* Make all sections semi-transparent to show video */
+    section {
+      background: rgba(0,0,0,0.3); /* dark overlay but lets video show */
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Remove specific gradient backgrounds */
+    #skills, #education, #projects, #contact {
+      background: rgba(0,0,0,0.3);
+    }
+    
+    /* TITLES */
+    #education h2,
+    #projects h2,
+    #skills h2,
+    #contact h2 {
+      color: #E6B17E;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    
+
+    /* BUTTONS */
+    .btn-primary {
+      background-color: #E6B17E;
+      border: none;
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background-color: #b3855a;
+      color: #000;
+    }
+
+    .btn-outline-primary {
+      border-color: #E6B17E;
+      color: #E6B17E;
+    }
+
+    /* REMOVE BLUE HOVER */
+    .btn-outline-primary:hover {
+      background-color: #E6B17E;
+      border-color: #E6B17E;
+    }
+
+    .btn-outline-primary:focus {
+      box-shadow: none;
+    }
+
+    /* CARDS */
+    .card {
+      background-color: rgba(33, 33, 33, 0.6);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(5px);
+      box-shadow: 0 15px 30px rgb(0, 0, 0);
+    }
+
+    .project-card {
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .project-card:hover {
+      transform: scale(1.05);
+      z-index: 2;
+    }
+
+    /* SKILLS GLASS EFFECT */
+    .skills-box {
+      background: rgba(33, 33, 33, 0.6);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* SKILLS COLORS */
+    #skills h5 {
+      color: #d6b6a1 !important;
+    }
+
+    /* Progress bar container */
+    .progress {
+    height: 20px;
+    background: rgba(0, 0, 0, 0.53);
+    border-radius: 12px;
+    overflow: hidden;
+    }
+
+    /* Progress bar fill */
+    .progress-bar {
+    position: relative;
+    width: 70%; /* adjust dynamically */
+    background: linear-gradient(90deg, #4a2a0c, #d6b6a1, #4a2a0c);
+    font-weight: bold;
+    border-radius: 12px;
+    text-align: center;
+    line-height: 25px;
+    }
+
+
+    /* Glowing wave animation behind text */
+    .progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+    120deg,
+    rgba(230,177,126,0) 0%,
+    rgba(230,177,126,0.5) 50%,
+    rgba(230,177,126,0) 100%
+    );
+    transform: skewX(-20deg);
+    z-index: 0; /* behind the text */
+    animation: glowWave 1.5s linear infinite;
+    pointer-events: none;
+    mix-blend-mode: lighten; /* ensures text is visible */
+    }
+
+    /* Text always on top */
+    .progress-bar span {
+    position: relative;
+    z-index: 1;
+    color: #000000;
+    }
+
+    /* Glow wave animation */
+    @keyframes glowWave {
+    0% { left: -50%; }
+    100% { left: 100%; }
+    }
+
+    /* CONTACT ICONS */
+    #contact .mt-4 {
+    display: flex;
+    justify-content: center;
+    }
+
+    #contact .mt-4 a {
+    margin: 0 10px;
+    }
+
+    .bi-instagram {
+    color: #E1306C; /* original IG color */
+    transition: transform 0.3s ease, color 0.3s ease;
+    font-size: 2rem;
+    }
+
+    .bi-facebook {
+    color: #1877F2; /* original FB color */
+    transition: transform 0.3s ease, color 0.3s ease;
+    font-size: 2rem;
+    }
+
+    .bi-instagram:hover {
+    color: #972148; /* darker on hover */
+    transform: scale(1.2);
+    }
+
+    .bi-facebook:hover {
+    color: #0f3d91; /* darker on hover */
+    transform: scale(1.2);
+    }
+
+    /* Hamburger button base */
+    .navbar-toggler {
+    border: 1px solid #E6B17E;
+    border-radius: 5px;
+    padding: 4px;
+    outline: none;
+    box-shadow: none;
+    transition: border-color 0.3s ease;
+    }
+
+    /* Remove default focus */
+    .navbar-toggler:focus {
+    outline: none;
+    box-shadow: none;
+    }
+
+    /* Hamburger 3 lines */
+    .navbar-toggler-icon {
+    background: none;
+    position: relative;
+    width: 30px;
+    height: 22px;
+    display: inline-block;
+    }
+
+    .navbar-toggler-icon::before,
+    .navbar-toggler-icon span,
+    .navbar-toggler-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: #E6B17E;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    }
+
+    /* Line positions */
+    .navbar-toggler-icon::before { top: 0; }
+    .navbar-toggler-icon span { top: 9px; }
+    .navbar-toggler-icon::after { bottom: 0; }
+
+
+    /* Click/toggled effect - when navbar is expanded, Bootstrap removes 'collapsed' class */
+    .navbar-toggler:not(.collapsed) {
+    border-color: #C6894A;  /* very noticeable gold */
+    }
+    .navbar-toggler:not(.collapsed) .navbar-toggler-icon::before,
+    .navbar-toggler:not(.collapsed) .navbar-toggler-icon span,
+    .navbar-toggler:not(.collapsed) .navbar-toggler-icon::after {
+    background-color: #C6894A;
+    }
+
+
+    .nav-btn {
+    margin: 0 10px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    color: #ffffff !important;
+    background: transparent; /* remove background */
+    transition: color 0.3s ease, text-shadow 0.4s ease;
+    }
+
+    /* Hover effect */
+    .nav-btn:hover {
+    color: #E6B17E !important;
+    transform: translateY(-2px);
+    text-shadow: 
+    0 0 5px rgba(230, 177, 126, 0.6),
+    0 0 10px rgba(230, 177, 126, 0.4),
+    0 0 15px rgba(230, 177, 126, 0.2);
+    }
+
+    /* Click / focus */
+    .nav-btn:focus,
+    .nav-btn:active {
+    outline: none;
+    box-shadow: none;
+    }
+    
+    /* Make contact section contain the shimmer */
+    #contact::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -50%; /* start off-screen */
+    width: 50%; /* only half the section width */
+    height: 2px;
+    background: linear-gradient(
+    to right,
+    rgba(230,177,126,0.2) 0%,
+    rgba(230,177,126,0.8) 50%,
+    rgba(230,177,126,0.2) 100%
+    );
+    transform: skewX(-20deg);
+    z-index: 0;
+    animation: shimmerLine 1.5s linear infinite;
+    }
+
+    /* Animation for moving shimmer effect */
+    @keyframes shimmerLine {
+    0% { left: -50%; }
+    100% { left: 100%; }
+    }
+
+    /* Dark overlay (VERY IMPORTANT for readability) */
+    .hero-video-section::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 2;
+    }
+
+    /* Content stays on top */
+    .hero-content {
+      position: relative; /* relative to body */
+      z-index: 1;
+    }
+    .hero-content h1,
+    .hero-content p {
+      color: #ffffff;
+      text-shadow: 
+        0 0 5px rgba(0,0,0,0.7),
+        0 0 10px rgba(0,0,0,0.7),
+        0 0 20px rgba(0,0,0,0.7);
+    }
+    /* Full page background video */
+    #bg-video {
+      position: fixed;     /* stays fixed as you scroll */
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;         /* behind everything */
+      pointer-events: none; /* so clicks pass through */
+    }
+
+    /* Optional: dark overlay for readability */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5); /* adjust darkness */
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .btn:focus,
+    .btn:active,
+    .btn:focus-visible {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Specifically for your gold button */
+    .btn-primary:focus,
+    .btn-primary:active {
+      background-color: #E6B17E !important;
+      color: #000 !important;
+      box-shadow: none !important;
+    }
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary {
+      background-color: #E6B17E;
+      border: none;
+      color: #000;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #E6B17E;
+      color: #000;
+      box-shadow: 
+        0 0 5px #E6B17E,
+        0 0 10px #E6B17E,
+        0 0 15px rgba(230,177,126,0.6);
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.6) 50%,
+        rgba(255,255,255,0) 100%
+      );
+      transform: skewX(-20deg);
+    }
+
+    .btn-primary:hover::after {
+      animation: shine 0.8s;
+    }
+
+    @keyframes shine {
+      100% {
+        left: 125%;
+      }
+    }
+    /* Apply same glow + shine to outline buttons */
+    .btn-outline-primary {
+      position: relative;
+      overflow: hidden;
+      border-color: #E6B17E;
+      color: #E6B17E;
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: #E6B17E;
+      color: #000;
+      box-shadow: 
+        0 0 5px #e6b07e4f,
+        0 0 7px #e6b07e0f,
+        0 0 10px rgba(230,177,126,0.6);
+    }
+
+    /* Shine effect */
+    .btn-outline-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.6) 50%,
+        rgba(255,255,255,0) 100%
+      );
+      transform: skewX(-20deg);
+    }
+
+    .btn-outline-primary:hover::after {
+      animation: shine 0.8s;
+    }
+    /* Remove Bootstrap blue on click/focus */
+    .btn-outline-primary:focus,
+    .btn-outline-primary:active,
+    .btn-outline-primary:focus-visible {
+      background-color: #E6B17E !important;
+      border-color: #E6B17E !important;
+      color: #000 !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
+
+    /* Also fix after clicking (visited link behavior) */
+    .btn-outline-primary:visited {
+      color: #ffffff !important;
+    }
+
+</style>
+</head>
+<body>
+<!-- Background Video (full page) -->
+<video autoplay muted loop playsinline id="bg-video">
+  <source src="https://res.cloudinary.com/dfgshctho/video/upload/v1774447100/bgg_zdpxiy.mp4" type="video/mp4">
+</video>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center">
+  <img src="https://i.imgur.com/j7NhF2W.png" alt="Logo" height="50" class="me-2">
+  <span>Pauline Evaristo</span>
+</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon">
+        <span></span>
+        </span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+  <li class="nav-item"><a class="nav-link nav-btn" href="#home">Home</a></li>
+  <li class="nav-item"><a class="nav-link nav-btn" href="#education">Education</a></li>
+  <li class="nav-item"><a class="nav-link nav-btn" href="#projects">Projects</a></li>
+  <li class="nav-item"><a class="nav-link nav-btn" href="#skills">Skills</a></li>
+  <li class="nav-item"><a class="nav-link nav-btn" href="#contact">Contact</a></li>
+</ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero-video-section">
+  <div class="hero-content container text-center">
+    <!-- Image placeholder -->
+    <img id="heroImage" src="https://i.imgur.com/bb4cYB0.jpeg" 
+         class="rounded-circle mb-3" 
+         alt="Pauline" 
+         style="width:340px; height:340px; object-fit:cover; border: 3px solid #895f38; box-shadow: 0 0 10px rgba(230,177,126,0.6);">
+
+    <h1>Hello, I'm <span style="color: #ffad60;">Pauline S. Evaristo</span></h1>
+    <p class="lead">A Computer Science student navigating life with curiosity, growth, and a love for learning.</p>
+    <a href="#contact" class="btn btn-primary mt-3">Let's Connect</a>
+  </div>
+</section>
+
+
+<!-- Education -->
+<section id="education">
+  <div class="container">
+    <h2 class="text-center mb-5">Education</h2>
+    <div class="row">
+
+      <!-- PREP GRADUATE -->
+      <div class="col-md-3 mb-4">
+        <div class="card h-100">
+          <img src="https://i.imgur.com/LWnjCQz.jpeg" class="card-img-top" alt="Prep image">
+          <div class="card-body">
+            <h5 class="card-title">Prep Graduate</h5>
+            <p class="card-text">I graduated from Sto. Rosario Elementary School in Angeles City, where I first built my foundation in basic reading, writing, and learning skills that shaped my early academic journey.</p>
+          </div>
+        </div>
+      </div>
+      <!-- ELEM GRADUATE -->
+      <div class="col-md-3 mb-4">
+        <div class="card h-100">
+          <img src="https://i.imgur.com/qHuhp2N.jpeg" class="card-img-top" alt="Grade 6 image">
+          <div class="card-body">
+            <h5 class="card-title">Elementary Graduate</h5>
+            <p class="card-text">I completed my elementary education at Sto. Rosario Elementary School in Angeles City. During this time, I strengthened my academic knowledge and developed the discipline needed for higher levels of education.</p>
+          </div>
+        </div>
+      </div>
+      <!-- SHS GRADUATE -->
+      <div class="col-md-3 mb-4">
+        <div class="card h-100">
+          <img src="https://i.imgur.com/wgJ82jb.jpeg" class="card-img-top" alt="Grade 12 image">
+          <div class="card-body">
+            <h5 class="card-title">Senior High School Graduate</h5>
+            <p class="card-text">I graduated from Angeles City National Trade School in Angeles City, where I developed my skills, confidence, and readiness for college through both academic and practical learning experiences.</p>
+          </div>
+        </div>
+      </div>
+      <!-- ONGOING COLLEGE -->
+      <div class="col-md-3 mb-4">
+        <div class="card h-100">
+          <img src="https://i.imgur.com/C1C13rr.jpeg" class="card-img-top" alt="College image">
+          <div class="card-body">
+            <h5 class="card-title">College (Current)</h5>
+            <p class="card-text">I am currently a 3rd-year Bachelor of Science in Computer Science student at the City College of Angeles. I am continuously improving my skills in programming, problem-solving, and technology as I prepare for my future career in the IT field.</p>
+    </div>
+  </div>
+</div>
+</section> 
+
+<!-- Projects -->
+<section id="projects">
+  <div class="container">
+    <h2 class="text-center mb-5">Projects</h2>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card project-card h-100">
+          <img src="https://i.imgur.com/Cm5bFG7.png" class="card-img-top" alt="Project 1">
+          <div class="card-body">
+            <h5 class="card-title text-center">MIDTERM TASK 1</h5>
+            <p class="card-text">Data Cleaning and Preparation using Excel</p>
+            <a href="https://drive.google.com/file/d/1GVnMhR0suaOEk-VZwpbkD38eqLgQXXCr/view?usp=sharing" class="btn btn-outline-primary btn-sm text-white">View Project</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card project-card h-100">
+          <img src="https://i.imgur.com/zF7AVq5.png" class="card-img-top" alt="Project 2">
+          <div class="card-body">
+            <h5 class="card-title text-center">MIDTERM TASK 2</h5>
+            <p class="card-text">Data Analysis using Pivot Table</p>
+            <a href="https://drive.google.com/file/d/1aXtOHyk9z23zmRsaDI5pEBt0wqEE7CdV/view?usp=sharing" class="btn btn-outline-primary btn-sm text-white">View Project</a>
+            </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card project-card h-100">
+          <img src="https://i.imgur.com/TzFUfEt.png" class="card-img-top" alt="Project 3">
+          <div class="card-body">
+            <h5 class="card-title text-center">MIDTERM TASK 3</h5>
+            <p class="card-text">Data Prep and Cleaning and Modeling w Power Query</p>
+            <a href="https://drive.google.com/file/d/18ScB8TbVPW_hF_On4nUNC7ZutUI1J7KR/view?usp=sharing" class="btn btn-outline-primary btn-sm text-white">View Project</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="container">
+    <h2 class="text-center mb-5">Skills</h2>
+    <div class="row">
+
+      <div class="col-md-6 mb-4">
+        <div class="skills-box">
+          <h2 class="text-center mb-4">Technical Skills</h2>
+          <h5>HTML</h5>
+          <div class="progress mb-4"><div class="progress-bar" style="width:70%"><span>70%</span></div></div>
+          <h5>CSS</h5>
+          <div class="progress mb-4"><div class="progress-bar" style="width:90%"><span>90%</span></div></div>
+          <h5>Excel</h5>
+          <div class="progress mb-4"><div class="progress-bar" style="width:85%"><span>85%</span></div></div>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="skills-box">
+          <h2 class="text-center mb-4">Soft Skills</h2>
+          <h5>Teamwork</h5>
+          <div class="progress mb-4"><div class="progress-bar" style="width:80%"><span>80%</span></div></div>
+          <h5>Communication</h5>
+          <div class="progress mb-4"><div class="progress-bar" style="width:85%"><span>85%</span></div></div>
+          <h5>Problem-Solving</h5>
+          <div class="progress mb-4"><div class="progress-bar" style="width:90%"><span>90%</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <h2 class="text-center mb-5">Contact Me</h2>
+    <form class="needs-validation" novalidate>
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="name" required>
+        <div class="invalid-feedback">Please enter your name.</div>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" required>
+        <div class="invalid-feedback">Please enter a valid email address.</div>
+      </div>
+      <div class="mb-3">
+        <label for="subject" class="form-label">Subject</label>
+        <input type="text" class="form-control" id="subject" required>
+        <div class="invalid-feedback">Please enter a subject.</div>
+      </div>
+      <div class="mb-3">
+        <label for="message" class="form-label">Message</label>
+        <textarea class="form-control" id="message" rows="5" required></textarea>
+        <div class="invalid-feedback">Please enter a message.</div>
+      </div>
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+
+    <div class="mt-4">
+  <a href="https://www.facebook.com/share/1752XAuWnX/" class="me-3"><i class="bi bi-facebook"></i></a>
+  <a href="https://www.instagram.com/pau_evaristo/profilecard/?igsh=aG52d2lyc3B4YzJo" class="me-3"><i class="bi bi-instagram"></i></a>
+      </div> 
+    </div>
+  </div>
+</section>
+
+<!-- Toast Message -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+  <div id="successToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        Message sent successfully!
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p><span id="year"></span> Pauline S. Evaristo. All rights reserved.</p>
+</footer>
+
+<!-- Bootstrap & Script -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  (function () {
+    'use strict';
+    var forms = document.querySelectorAll('.needs-validation');
+    Array.prototype.slice.call(forms).forEach(function (form) {
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+          form.classList.add('was-validated');
+        } else {
+          event.preventDefault();
+          form.reset();
+          form.classList.remove('was-validated');
+
+          // Show success toast
+          var toast = new bootstrap.Toast(document.getElementById('successToast'));
+          toast.show();
+        }
+      }, false);
+    });
+  })();
+</script>
+<script>
+  // Array of image URLs
+  const images = [
+    "https://i.imgur.com/5V6qfWN.jpeg",
+    "https://i.imgur.com/2XoDLgi.jpeg",
+    "https://i.imgur.com/N3gnnX0.jpeg"
+  ];
+
+  let current = 0;
+  const heroImg = document.getElementById('heroImage');
+
+  // Function to switch images
+  function switchHeroImage() {
+    current = (current + 1) % images.length; // loop back to start
+    heroImg.style.opacity = 0; // fade out
+    setTimeout(() => {
+      heroImg.src = images[current]; // change image
+      heroImg.style.opacity = 1; // fade in
+    }, 500); // match transition duration
+  }
+
+  // Run every 5 seconds
+  setInterval(switchHeroImage, 5000);
+
+  // Add smooth fade effect
+  heroImg.style.transition = "opacity 0.5s ease-in-out";
+</script>
+</body>
+</html>
+
